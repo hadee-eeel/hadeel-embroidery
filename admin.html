@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>إدارة المتجر | Hadeel Embroidery</title>
+  <link rel="icon" href="assets/images/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="container admin-topbar">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo/logo.png" alt="">
+        <span class="brand-text"><strong>Hadeel Embroidery</strong><span data-copy="tagline">إدارة المتجر</span></span>
+      </a>
+      <div class="admin-top-actions">
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-admin-lang="ar">عربي</button>
+          <button type="button" data-admin-lang="en">EN</button>
+        </div>
+        <a class="btn btn-outline admin-home" href="index.html" data-copy="backToStore">العودة للمتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section class="admin-login card" id="loginPanel">
+      <p class="eyebrow" data-copy="adminLabel">لوحة الإدارة</p>
+      <h1 class="section-title" data-copy="loginTitle">تسجيل الدخول</h1>
+      <p class="section-sub" data-copy="loginHelp">أدخلي بريد وكلمة مرور حساب الإدارة للمتابعة.</p>
+      <form id="loginForm" class="admin-narrow-form">
+        <div class="field">
+          <label for="loginEmail" data-copy="email">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" dir="ltr" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword" data-copy="password">كلمة المرور</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="admin-message" id="loginMessage" role="status"></p>
+        <button class="btn btn-primary btn-block" type="submit" data-copy="login">دخول</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow" data-copy="adminLabel">لوحة الإدارة</p>
+          <h1 class="section-title" data-copy="dashboardTitle">إدارة المتجر</h1>
+          <p class="section-sub" data-copy="dashboardSubtitle">حدّثي الأسعار والمنتجات والفئات وبيانات التواصل.</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="logoutButton" data-copy="logout">تسجيل الخروج</button>
+      </div>
+
+      <div class="admin-notice" data-copy="localNotice">التعديلات تُحفظ في قاعدة البيانات وتظهر مباشرة في الموقع لجميع الزوار.</div>
+
+      <section class="card admin-section">
+        <div class="admin-section-heading">
+          <div><p class="eyebrow" data-copy="settingsLabel">الإعدادات</p><h2 data-copy="settingsTitle">التواصل وكلمة المرور</h2></div>
+        </div>
+        <form id="settingsForm" class="admin-settings-grid">
+          <div class="field">
+            <label for="whatsappNumber" data-copy="whatsappNumber">رقم واتساب (بصيغة دولية)</label>
+            <input id="whatsappNumber" type="tel" inputmode="numeric" dir="ltr" placeholder="213XXXXXXXXX" required>
+          </div>
+          <div class="field admin-settings-action">
+            <span class="admin-field-spacer" aria-hidden="true"></span>
+            <button type="submit" class="btn btn-primary" data-copy="saveWhatsapp">حفظ رقم واتساب</button>
+          </div>
+        </form>
+        <form id="passwordForm" class="admin-settings-grid admin-password-form">
+          <div class="field">
+            <label for="newPassword" data-copy="newPassword">كلمة المرور الجديدة</label>
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </div>
+          <div class="field">
+            <label for="confirmPassword" data-copy="confirmPassword">تأكيد كلمة المرور</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </div>
+          <div class="field admin-settings-action">
+            <span class="admin-field-spacer" aria-hidden="true"></span>
+            <button type="submit" class="btn btn-outline" data-copy="changePassword">تغيير كلمة المرور</button>
+          </div>
+        </form>
+        <p class="admin-message" id="settingsMessage" role="status"></p>
+      </section>
+
+      <section class="card admin-section">
+        <div class="admin-section-heading">
+          <div><p class="eyebrow" data-copy="categoriesLabel">الفئات</p><h2 data-copy="categoriesTitle">إدارة الفئات</h2></div>
+          <button class="btn btn-primary" type="button" id="newCategoryButton" data-copy="addCategory">إضافة فئة</button>
+        </div>
+        <form class="admin-editor" id="categoryForm" hidden>
+          <h3 id="categoryFormTitle" data-copy="newCategory">فئة جديدة</h3>
+          <div class="admin-form-grid">
+            <div class="field"><label for="categoryNameAr" data-copy="nameAr">الاسم بالعربية</label><input id="categoryNameAr" required></div>
+            <div class="field"><label for="categoryNameEn" data-copy="nameEn">الاسم بالإنجليزية</label><input id="categoryNameEn" dir="ltr" required></div>
+            <div class="field"><label for="categoryDescriptionAr" data-copy="descriptionAr">الوصف بالعربية</label><textarea id="categoryDescriptionAr"></textarea></div>
+            <div class="field"><label for="categoryDescriptionEn" data-copy="descriptionEn">الوصف بالإنجليزية</label><textarea id="categoryDescriptionEn" dir="ltr"></textarea></div>
+            <div class="field"><label for="categoryIcon" data-copy="categoryIcon">رمز الفئة</label><input id="categoryIcon" placeholder="🧶"></div>
+            <div class="field">
+              <label for="categoryImage" data-copy="categoryImage">صورة غلاف الفئة (اختياري)</label>
+              <input id="categoryImage" type="file" accept="image/*">
+              <div class="admin-image-preview" id="categoryImagePreview"></div>
+            </div>
+          </div>
+          <p class="admin-message" id="categoryMessage" role="status"></p>
+          <div class="admin-form-actions">
+            <button class="btn btn-primary" type="submit" data-copy="save">حفظ</button>
+            <button class="btn btn-outline" type="button" id="cancelCategoryButton" data-copy="cancel">إلغاء</button>
+          </div>
+        </form>
+        <div class="admin-list" id="categoryList"></div>
+      </section>
+
+      <section class="card admin-section">
+        <div class="admin-section-heading">
+          <div><p class="eyebrow" data-copy="productsLabel">المنتجات</p><h2 data-copy="productsTitle">إدارة المنتجات والأسعار</h2></div>
+          <button class="btn btn-primary" type="button" id="newProductButton" data-copy="addProduct">إضافة منتج</button>
+        </div>
+        <form class="admin-editor" id="productForm" hidden>
+          <h3 id="productFormTitle" data-copy="newProduct">منتج جديد</h3>
+          <div class="admin-form-grid">
+            <div class="field"><label for="productCategory" data-copy="category">الفئة</label><select id="productCategory" required></select></div>
+            <div class="field"><label for="productPrice" data-copy="price">السعر بالدينار الجزائري</label><input id="productPrice" type="number" min="0" step="1" inputmode="numeric" required></div>
+            <div class="field"><label for="productNameAr" data-copy="nameAr">الاسم بالعربية</label><input id="productNameAr" required></div>
+            <div class="field"><label for="productNameEn" data-copy="nameEn">الاسم بالإنجليزية</label><input id="productNameEn" dir="ltr" required></div>
+            <div class="field"><label for="productDescriptionAr" data-copy="descriptionAr">الوصف بالعربية</label><textarea id="productDescriptionAr"></textarea></div>
+            <div class="field"><label for="productDescriptionEn" data-copy="descriptionEn">الوصف بالإنجليزية</label><textarea id="productDescriptionEn" dir="ltr"></textarea></div>
+            <div class="field">
+              <label for="productImage" data-copy="productImage">صورة المنتج (اختياري)</label>
+              <input id="productImage" type="file" accept="image/*">
+              <div class="admin-image-preview" id="productImagePreview"></div>
+            </div>
+          </div>
+          <p class="admin-message" id="productMessage" role="status"></p>
+          <div class="admin-form-actions">
+            <button class="btn btn-primary" type="submit" data-copy="save">حفظ</button>
+            <button class="btn btn-outline" type="button" id="cancelProductButton" data-copy="cancel">إلغاء</button>
+          </div>
+        </form>
+        <div class="admin-list" id="productList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
